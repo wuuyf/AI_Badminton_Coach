@@ -1,0 +1,153 @@
+﻿sample_id,raw_type,raw_type_en,hit_height,flight_frames,intent
+1,過度切球,passive drop,2.0,39.0,transition
+2,撲球,rush,1.0,11.0,attack
+3,放小球,net shot,2.0,22.0,transition
+4,推球,push,2.0,15.0,attack
+5,過度切球,passive drop,1.0,23.0,transition
+6,擋小球,return net (block),2.0,22.0,defence
+7,勾球,cross-court net shot,1.0,23.0,attack
+8,長球,clear,2.0,,transition
+9,防守回挑,defensive lob,2.0,30.0,defence
+10,平球,drive,1.0,17.0,attack
+11,撲球,rush,1.0,,attack
+12,切球,drop,1.0,18.0,attack
+13,後場抽平球,back-court drive,1.0,13.0,transition
+14,推球,push,2.0,,attack
+15,過度切球,passive drop,1.0,18.0,transition
+16,小平球,driven flight,2.0,21.0,attack
+17,防守回抽,defensive drive,2.0,,defence
+18,放小球,net shot,2.0,,transition
+19,防守回抽,defensive drive,2.0,16.0,defence
+20,殺球,smash,1.0,15.0,attack
+21,後場抽平球,back-court drive,1.0,15.0,transition
+22,放小球,net shot,2.0,30.0,transition
+23,切球,drop,1.0,21.0,attack
+24,後場抽平球,back-court drive,1.0,19.0,transition
+25,切球,drop,1.0,25.0,attack
+26,放小球,net shot,2.0,27.0,transition
+27,推球,push,2.0,18.0,attack
+28,切球,drop,1.0,19.0,attack
+29,撲球,rush,1.0,10.0,attack
+30,過度切球,passive drop,1.0,32.0,transition
+31,長球,clear,1.0,37.0,transition
+32,勾球,cross-court net shot,2.0,25.0,transition
+33,推球,push,2.0,32.0,attack
+34,勾球,cross-court net shot,2.0,31.0,transition
+35,過度切球,passive drop,1.0,23.0,transition
+36,勾球,cross-court net shot,2.0,29.0,transition
+37,推球,push,2.0,16.0,attack
+38,過度切球,passive drop,1.0,26.0,transition
+39,點扣,wrist smash,1.0,19.0,attack
+40,後場抽平球,back-court drive,1.0,14.0,transition
+41,推球,push,2.0,33.0,attack
+42,勾球,cross-court net shot,2.0,25.0,transition
+43,殺球,smash,1.0,12.0,attack
+44,挑球,lob,2.0,33.0,defence
+45,放小球,net shot,2.0,24.0,transition
+46,長球,clear,1.0,31.0,transition
+47,挑球,lob,1.0,32.0,defence
+48,撲球,rush,1.0,,attack
+49,長球,clear,2.0,25.0,attack
+50,過度切球,passive drop,1.0,20.0,transition
+51,小平球,driven flight,1.0,21.0,attack
+52,小平球,driven flight,2.0,18.0,attack
+53,切球,drop,1.0,17.0,attack
+54,放小球,net shot,2.0,25.0,transition
+55,後場抽平球,back-court drive,1.0,13.0,transition
+56,後場抽平球,back-court drive,1.0,16.0,transition
+57,放小球,net shot,2.0,20.0,transition
+58,點扣,wrist smash,1.0,,attack
+59,切球,drop,1.0,23.0,attack
+60,挑球,lob,2.0,,defence
+61,防守回抽,defensive drive,1.0,12.0,defence
+62,過度切球,passive drop,1.0,13.0,transition
+63,平球,drive,1.0,10.0,attack
+64,勾球,cross-court net shot,2.0,25.0,transition
+65,勾球,cross-court net shot,2.0,22.0,transition
+66,放小球,net shot,1.0,22.0,attack
+67,勾球,cross-court net shot,2.0,23.0,transition
+68,過度切球,passive drop,1.0,22.0,transition
+69,切球,drop,1.0,23.0,attack
+70,平球,drive,2.0,13.0,attack
+71,長球,clear,1.0,36.0,transition
+72,防守回挑,defensive lob,2.0,30.0,defence
+73,過度切球,passive drop,1.0,26.0,transition
+74,推球,push,1.0,11.0,attack
+75,推球,push,2.0,12.0,attack
+76,放小球,net shot,2.0,18.0,transition
+77,長球,clear,1.0,20.0,attack
+78,小平球,driven flight,2.0,18.0,attack
+79,勾球,cross-court net shot,1.0,24.0,attack
+80,長球,clear,1.0,38.0,transition
+81,挑球,lob,2.0,31.0,defence
+82,防守回抽,defensive drive,2.0,25.0,defence
+83,過度切球,passive drop,1.0,12.0,transition
+84,長球,clear,1.0,36.0,transition
+85,小平球,driven flight,2.0,21.0,attack
+86,切球,drop,1.0,15.0,attack
+87,過度切球,passive drop,1.0,26.0,transition
+88,切球,drop,1.0,19.0,attack
+89,平球,drive,1.0,,attack
+90,長球,clear,2.0,30.0,transition
+91,防守回抽,defensive drive,2.0,22.0,defence
+92,防守回挑,defensive lob,2.0,25.0,defence
+93,撲球,rush,1.0,,attack
+94,切球,drop,1.0,23.0,attack
+95,長球,clear,1.0,31.0,transition
+96,防守回挑,defensive lob,2.0,33.0,defence
+97,後場抽平球,back-court drive,1.0,13.0,transition
+98,撲球,rush,1.0,10.0,attack
+99,長球,clear,1.0,32.0,transition
+100,切球,drop,1.0,17.0,attack
+101,推球,push,2.0,28.0,attack
+102,擋小球,return net (block),2.0,24.0,defence
+103,長球,clear,1.0,24.0,attack
+104,放小球,net shot,2.0,30.0,transition
+105,後場抽平球,back-court drive,1.0,23.0,transition
+106,防守回抽,defensive drive,2.0,23.0,defence
+107,長球,clear,2.0,31.0,transition
+108,擋小球,return net (block),2.0,19.0,defence
+109,殺球,smash,1.0,16.0,attack
+110,放小球,net shot,2.0,22.0,transition
+111,點扣,wrist smash,1.0,12.0,attack
+112,擋小球,return net (block),1.0,22.0,defence
+113,推球,push,2.0,34.0,attack
+114,點扣,wrist smash,1.0,13.0,attack
+115,殺球,smash,1.0,8.0,attack
+116,切球,drop,1.0,15.0,attack
+117,放小球,net shot,2.0,25.0,transition
+118,後場抽平球,back-court drive,2.0,,transition
+119,放小球,net shot,2.0,19.0,transition
+120,殺球,smash,1.0,11.0,attack
+121,後場抽平球,back-court drive,1.0,14.0,transition
+122,推球,push,2.0,17.0,attack
+123,切球,drop,1.0,24.0,attack
+124,推球,push,2.0,35.0,attack
+125,殺球,smash,1.0,13.0,attack
+126,切球,drop,1.0,16.0,attack
+127,平球,drive,1.0,10.0,attack
+128,後場抽平球,back-court drive,1.0,16.0,transition
+129,過度切球,passive drop,1.0,25.0,transition
+130,勾球,cross-court net shot,2.0,26.0,transition
+131,勾球,cross-court net shot,2.0,26.0,transition
+132,防守回挑,defensive lob,2.0,28.0,defence
+133,小平球,driven flight,2.0,9.0,attack
+134,點扣,wrist smash,1.0,13.0,attack
+135,點扣,wrist smash,1.0,9.0,attack
+136,推球,push,2.0,36.0,attack
+137,勾球,cross-court net shot,2.0,24.0,transition
+138,後場抽平球,back-court drive,1.0,13.0,transition
+139,後場抽平球,back-court drive,1.0,16.0,transition
+140,擋小球,return net (block),2.0,27.0,defence
+141,放小球,net shot,2.0,23.0,transition
+142,後場抽平球,back-court drive,1.0,16.0,transition
+143,勾球,cross-court net shot,2.0,23.0,transition
+144,挑球,lob,2.0,42.0,defence
+145,勾球,cross-court net shot,1.0,26.0,attack
+146,擋小球,return net (block),2.0,20.0,defence
+147,推球,push,2.0,24.0,attack
+148,長球,clear,1.0,29.0,transition
+149,過度切球,passive drop,1.0,30.0,transition
+150,挑球,lob,2.0,49.0,defence
+151,防守回挑,defensive lob,2.0,40.0,defence
+152,平球,drive,1.0,16.0,attack

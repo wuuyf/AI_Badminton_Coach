@@ -8,6 +8,7 @@ Added per stroke:
   raw_type            original 18-type label (Chinese) and raw_type_en
   hit_height          1 / 2 (inferred from the data: 1 = hit above net height, 2 = below; undocumented)
   aroundhead, backhand
+  time                video timestamp of the stroke (hh:mm:ss), used to find it in the match video
   flight_frames       frames until the next stroke (about 30 fps); NaN for the last stroke or outliers
   hit_cx, hit_cy      hit point in court units (same frame as landing)
   hit_depth_m         distance of the hit point from the net (m), hit_zone3 front/mid/rear
@@ -45,7 +46,7 @@ RAW_TYPE_EN = {
     "切球": "drop", "過度切球": "passive drop", "平球": "drive", "小平球": "driven flight",
     "後場抽平球": "back-court drive", "防守回抽": "defensive drive",
 }
-RAW_COLS = ["rally", "ball_round", "type", "hit_height", "aroundhead", "backhand", "frame_num", "hit_x", "hit_y"]
+RAW_COLS = ["rally", "ball_round", "time", "type", "hit_height", "aroundhead", "backhand", "frame_num", "hit_x", "hit_y"]
 
 
 def project(H: np.ndarray, x, y):
