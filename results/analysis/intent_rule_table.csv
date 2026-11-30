@@ -1,0 +1,88 @@
+﻿raw_type,raw_type_en,hit_height,hit_zone3,n,median_flight_frames,share_landing_rear,share_of_type
+切球,drop,1.0,rear,1121,21.0,0.0,0.806
+切球,drop,1.0,mid,251,22.0,0.0,0.18
+切球,drop,2.0,rear,11,22.0,0.0,0.008
+切球,drop,2.0,mid,6,21.0,0.0,0.004
+切球,drop,1.0,front,2,14.0,0.0,0.001
+勾球,cross-court net shot,2.0,front,620,25.0,0.0,0.634
+勾球,cross-court net shot,2.0,mid,204,26.0,0.0,0.209
+勾球,cross-court net shot,1.0,front,83,24.0,0.0,0.085
+勾球,cross-court net shot,1.0,mid,68,23.0,0.0,0.07
+勾球,cross-court net shot,1.0,rear,2,19.0,0.0,0.002
+勾球,cross-court net shot,2.0,nan,1,20.0,0.0,0.001
+小平球,driven flight,2.0,front,28,20.0,0.0,0.651
+小平球,driven flight,2.0,mid,7,21.0,0.0,0.163
+小平球,driven flight,1.0,front,3,21.0,0.0,0.07
+小平球,driven flight,1.0,mid,3,14.5,0.0,0.07
+小平球,driven flight,1.0,rear,2,11.0,0.0,0.047
+平球,drive,1.0,mid,278,13.0,0.065,0.553
+平球,drive,2.0,mid,87,14.0,0.069,0.173
+平球,drive,1.0,front,72,11.0,0.056,0.143
+平球,drive,2.0,front,63,13.0,0.079,0.125
+平球,drive,1.0,rear,3,15.5,0.333,0.006
+後場抽平球,back-court drive,1.0,rear,252,15.0,0.024,0.757
+後場抽平球,back-court drive,2.0,rear,38,17.0,0.026,0.114
+後場抽平球,back-court drive,1.0,mid,34,13.0,0.088,0.102
+後場抽平球,back-court drive,2.0,mid,9,17.0,0.111,0.027
+挑球,lob,2.0,front,3494,35.0,0.875,0.972
+挑球,lob,2.0,mid,63,30.0,0.635,0.018
+挑球,lob,1.0,front,16,32.0,0.875,0.004
+挑球,lob,1.0,mid,14,29.0,0.643,0.004
+挑球,lob,2.0,nan,6,29.0,0.833,0.002
+挑球,lob,1.0,rear,1,12.0,0.0,0.0
+推球,push,2.0,front,1756,28.0,0.667,0.843
+推球,push,2.0,mid,144,24.0,0.514,0.069
+推球,push,1.0,front,111,13.0,0.396,0.053
+推球,push,1.0,mid,64,15.0,0.328,0.031
+推球,push,2.0,nan,5,28.0,0.8,0.002
+推球,push,1.0,nan,1,7.0,0.0,0.0
+推球,push,2.0,rear,1,15.0,0.0,0.0
+撲球,rush,1.0,front,295,10.0,0.197,0.886
+撲球,rush,1.0,mid,20,11.0,0.2,0.06
+撲球,rush,2.0,front,18,13.0,0.333,0.054
+擋小球,return net (block),2.0,mid,1770,24.0,0.004,0.714
+擋小球,return net (block),1.0,mid,473,21.0,0.0,0.191
+擋小球,return net (block),1.0,front,113,22.0,0.0,0.046
+擋小球,return net (block),2.0,front,113,24.0,0.009,0.046
+擋小球,return net (block),1.0,rear,6,22.0,0.0,0.002
+擋小球,return net (block),2.0,rear,3,32.0,0.0,0.001
+擋小球,return net (block),2.0,nan,1,20.0,0.0,0.0
+放小球,net shot,2.0,front,3789,23.0,0.0,0.88
+放小球,net shot,1.0,front,239,23.0,0.0,0.055
+放小球,net shot,2.0,mid,219,24.0,0.0,0.051
+放小球,net shot,1.0,mid,53,20.0,0.0,0.012
+放小球,net shot,2.0,nan,4,20.5,0.0,0.001
+放小球,net shot,1.0,rear,2,23.5,0.0,0.0
+放小球,net shot,2.0,rear,2,21.0,0.0,0.0
+殺球,smash,1.0,rear,1216,13.0,0.025,0.697
+殺球,smash,1.0,mid,489,12.0,0.055,0.28
+殺球,smash,1.0,front,19,9.0,0.105,0.011
+殺球,smash,2.0,rear,13,12.0,0.231,0.007
+殺球,smash,2.0,mid,5,11.0,0.6,0.003
+殺球,smash,2.0,front,2,43.0,0.5,0.001
+過度切球,passive drop,1.0,rear,717,21.0,0.0,0.786
+過度切球,passive drop,2.0,rear,99,23.0,0.0,0.109
+過度切球,passive drop,1.0,mid,78,22.0,0.013,0.086
+過度切球,passive drop,2.0,mid,15,22.0,0.0,0.016
+過度切球,passive drop,2.0,front,3,28.0,0.667,0.003
+長球,clear,1.0,rear,1326,32.0,0.791,0.721
+長球,clear,1.0,mid,270,33.0,0.763,0.147
+長球,clear,2.0,rear,198,31.0,0.747,0.108
+長球,clear,2.0,mid,41,29.0,0.78,0.022
+長球,clear,2.0,front,3,37.0,1.0,0.002
+防守回抽,defensive drive,2.0,mid,215,19.0,0.135,0.802
+防守回抽,defensive drive,1.0,mid,37,13.5,0.243,0.138
+防守回抽,defensive drive,2.0,front,13,18.0,0.231,0.049
+防守回抽,defensive drive,2.0,rear,2,16.5,0.0,0.007
+防守回抽,defensive drive,1.0,front,1,,0.0,0.004
+防守回挑,defensive lob,2.0,mid,164,28.0,0.524,0.886
+防守回挑,defensive lob,1.0,mid,14,30.5,0.786,0.076
+防守回挑,defensive lob,2.0,front,6,35.0,0.667,0.032
+防守回挑,defensive lob,2.0,rear,1,36.0,1.0,0.005
+點扣,wrist smash,1.0,rear,799,14.0,0.011,0.708
+點扣,wrist smash,1.0,mid,307,12.5,0.02,0.272
+點扣,wrist smash,2.0,mid,7,15.5,0.143,0.006
+點扣,wrist smash,1.0,front,5,11.5,0.2,0.004
+點扣,wrist smash,2.0,front,4,23.5,0.0,0.004
+點扣,wrist smash,2.0,rear,4,11.0,0.0,0.004
+點扣,wrist smash,1.0,nan,2,15.5,0.0,0.002
