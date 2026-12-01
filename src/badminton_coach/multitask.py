@@ -1,7 +1,10 @@
 """Multi-task GRU: from the strokes so far, predict the next stroke's
   (1) intent  attack / defence / transition   (main task)
   (2) 10 merged shot types                   (comparison with the earlier table)
-  (3) landing point -> zones                 (demo + zone accuracy)
+  (3) landing zone 1-6 (six-point footwork)  (zone accuracy; front/mid/rear derived from it)
+  (4) landing point (x, y)                    (drawn in the demo; landing error)
+The zone is predicted directly by its own head: deriving zones from a regressed point
+pulls predictions towards mid-court (the average), which hurt front/rear accuracy.
 
 Inputs per stroke (--features):
   type             raw shot type (18) + hit height
@@ -44,16 +47,19 @@ def rally_tensors(df: pd.DataFrame, split: str) -> dict:
     L, N = max(len(r) for r in rallies) - 1, len(rallies)
     a = {k: np.zeros((N, L), dtype=np.int64) for k in ["raw", "player", "next_player", "tgt_type"]}
     a["tgt_intent"] = np.full((N, L), -100, dtype=np.int64)               # -100 = ignored
+    a["tgt_zone"] = np.full((N, L), -100, dtype=np.int64)
     a.update({k: np.zeros((N, L), dtype=np.float32) for k in ["high", "x", "y", "tgt_cx", "tgt_cy", "xy_mask"]})
     for i, r in enumerate(rallies):
         n = len(r) - 1
         raw, p, h = r["raw_id"].to_numpy(), r["player_id"].to_numpy(), r["hit_high"].to_numpy()
         x, y = r["landing_x"].to_numpy(), r["landing_y"].to_numpy()
         it, tt = r["intent_id"].to_numpy(), r["type_id"].to_numpy()
+        zz = r["land_zone6"].to_numpy().astype(np.int64) - 1                # zones 1-6 -> 0-5
         a["raw"][i, :n], a["player"][i, :n], a["high"][i, :n] = raw[:-1], p[:-1], h[:-1]
         a["x"][i, :n], a["y"][i, :n] = x[:-1], y[:-1]
         a["next_player"][i, :n], a["tgt_type"][i, :n] = p[1:], tt[1:]
         a["tgt_intent"][i, :n] = np.where(it[1:] >= 0, it[1:], -100)
+        a["tgt_zone"][i, :n] = zz[1:]
         for j in range(1, n):                                            # canonical landing, strokes >= 3
             s = side_sign([y[j - 1]])[0]
             a["tgt_cx"][i, j], a["tgt_cy"][i, j], a["xy_mask"][i, j] = x[j + 1] * s, y[j + 1] * s, 1.0
@@ -88,6 +94,7 @@ class MultiTaskGRU(nn.Module):
         head = hidden + (16 if use_player else 0)
         self.intent_head = nn.Linear(head, 3)
         self.type_head = nn.Linear(head, N_TYPE10)
+        self.zone_head = nn.Linear(head, 6)
         self.xy_head = nn.Linear(head, 2)
 
     def forward(self, b):
@@ -100,17 +107,18 @@ class MultiTaskGRU(nn.Module):
         h = self.drop(h)
         if self.use_player:
             h = torch.cat([h, self.player_emb(b["next_player"])], -1)
-        return self.intent_head(h), self.type_head(h), self.xy_head(h)
+        return self.intent_head(h), self.type_head(h), self.zone_head(h), self.xy_head(h)
 
 
 def loss_fn(model, b):
-    li, lt, xy = model(b)
+    li, lt, lz, xy = model(b)
     ce_i = nn.functional.cross_entropy(li.reshape(-1, 3), b["tgt_intent"].reshape(-1), ignore_index=-100)
+    ce_z = nn.functional.cross_entropy(lz.reshape(-1, 6), b["tgt_zone"].reshape(-1), ignore_index=-100)
     m = b["tgt_type"] > 0
     ce_t = nn.functional.cross_entropy(lt[m], b["tgt_type"][m])
     w = b["xy_mask"]
     se = ((xy[..., 0] - b["tgt_cx"]) ** 2 + (xy[..., 1] - b["tgt_cy"]) ** 2) * w
-    return ce_i + ce_t + se.sum() / w.sum().clamp(min=1)
+    return ce_i + ce_t + ce_z + se.sum() / w.sum().clamp(min=1)
 
 
 def train_one(features, seed, train, val, n_players, epochs=200, patience=15, lr=1e-3, bs=64):
@@ -148,10 +156,10 @@ def train_one(features, seed, train, val, n_players, epochs=200, patience=15, lr
 def predict(model, table: pd.DataFrame):
     model.eval()
     with torch.no_grad():
-        li, lt, xy = model(test_tensors(table))
+        li, lt, lz, xy = model(test_tensors(table))
     s = side_sign([y[-2] for y in table["ctx_y"]])
     return (torch.softmax(li[:, -1], -1).numpy(), torch.softmax(lt[:, -1], -1).numpy(),
-            xy[:, -1].numpy() * s[:, None])
+            torch.softmax(lz[:, -1], -1).numpy(), xy[:, -1].numpy() * s[:, None])
 
 
 def plot(hist, title, path):
@@ -161,7 +169,7 @@ def plot(hist, title, path):
     plt.plot(hist["train"], label="train")
     plt.plot(hist["val"], label="validation")
     plt.axvline(best, ls="--", c="grey", label=f"best epoch {best + 1}")
-    plt.xlabel("epoch"), plt.ylabel("loss (intent CE + type CE + landing MSE)"), plt.title(title)
+    plt.xlabel("epoch"), plt.ylabel("loss (intent + type + zone CE, landing MSE)"), plt.title(title)
     plt.legend(), plt.tight_layout(), plt.savefig(path, dpi=150), plt.close()
 
 
@@ -184,9 +192,9 @@ def main():
         plot(hist, f"{name}, seed {seed}", FIG_DIR / f"{tag}.png")
         MODEL_DIR.mkdir(exist_ok=True)
         torch.save(model.state_dict(), MODEL_DIR / f"{tag}.pt")
-        pi, pt, xy = predict(model, test)
+        pi, pt, pz, xy = predict(model, test)
         best = int(np.argmin(hist["val"])) + 1
-        ie.save(ie.score(name, pi, xy, test, seed=seed, type_probs=pt, note=f"best epoch {best}"))
+        ie.save(ie.score(name, pi, xy, test, seed=seed, type_probs=pt, zone_probs=pz, note=f"best epoch {best}"))
         print(f"  seed {seed}: stopped after {len(hist['val'])} epochs, best {best}")
     print()
     ie.print_results()

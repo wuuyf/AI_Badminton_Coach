@@ -47,7 +47,7 @@ def draw_court(ax=None, figsize=(4.2, 8)):
     return ax
 
 
-def draw_rally(ax, xs, ys, hitters, types, first_player):
+def draw_rally(ax, xs, ys, hitters, types, first_player, side_fmt="{p}'s side"):
     """Numbered LANDING points of the observed strokes, linked in order.
 
     Colour = who HIT the stroke, so a player's dots appear on the opponent's half.
@@ -72,8 +72,35 @@ def draw_rally(ax, xs, ys, hitters, types, first_player):
     server_top = ys[0] > NET_Y
     for name, top, col in [(first_player, server_top, COLORS["A"]), (other, not server_top, COLORS["B"])]:
         y = Y_TOP - 18 if top else Y_BOT + 18
-        ax.text(X0 + WIDTH / 2, y, f"{name}'s side", ha="center", va="center", fontsize=8,
+        ax.text(X0 + WIDTH / 2, y, side_fmt.format(p=name), ha="center", va="center", fontsize=8,
                 weight="bold", color="black", bbox=dict(boxstyle="round,pad=0.3", fc=col, ec="none"))
+
+
+ZONE_DEPTH_M = {1: (0.0, 2.5), 2: (0.0, 2.5), 5: (2.5, 4.6), 6: (2.5, 4.6), 3: (4.6, 6.7), 4: (4.6, 6.7)}
+ZONE_RIGHT = {1: True, 5: True, 3: True, 2: False, 6: False, 4: False}
+
+
+def zone_rect(zone: int, bottom_half: bool):
+    """(x, y, w, h) of a six-point zone, seen by the player defending that half.
+    The camera-side (bottom) player faces up the screen, so their right is +x."""
+    d0, d1 = ZONE_DEPTH_M[zone]
+    right_is_plus_x = bottom_half
+    plus_x = ZONE_RIGHT[zone] == right_is_plus_x
+    x = X0 + WIDTH / 2 if plus_x else X0
+    y0, y1 = (NET_Y + m(d0), NET_Y + m(d1)) if bottom_half else (NET_Y - m(d1), NET_Y - m(d0))
+    return x, y0, WIDTH / 2, y1 - y0
+
+
+def draw_zones(ax, zone_probs, bottom_half: bool, highlight: int | None = None):
+    """Shade the six zones of one half by predicted probability; outline the most likely one."""
+    for z in range(1, 7):
+        x, y, w, h = zone_rect(z, bottom_half)
+        p = float(zone_probs[z - 1])
+        ax.add_patch(plt.Rectangle((x, y), w, h, color=COLORS["pred"], alpha=0.08 + 0.6 * p, zorder=1, lw=0))
+        ax.text(x + w / 2, y + h / 2, f"{z}\n{p:.0%}", ha="center", va="center", fontsize=8,
+                color="white", alpha=0.9, zorder=2)
+        if z == highlight:
+            ax.add_patch(plt.Rectangle((x, y), w, h, fill=False, ec=COLORS["pred"], lw=2.5, zorder=3))
 
 
 def draw_prediction(ax, x, y, radius, true_xy=None):

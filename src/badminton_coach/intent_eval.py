@@ -74,11 +74,24 @@ def next_table(df: pd.DataFrame, split: str, k: int = ENCODE_LENGTH) -> pd.DataF
     return pd.DataFrame(rows)
 
 
+ZONE3_OF_6 = {1: "front", 2: "front", 5: "mid", 6: "mid", 3: "rear", 4: "rear"}
+
+
+def zones_from_probs(zone_probs):
+    """zone_probs: (n, 6) over zones 1-6. Depth = most likely of front/mid/rear (summed)."""
+    p = np.asarray(zone_probs)
+    z6 = p.argmax(1) + 1
+    depth = np.stack([p[:, 0] + p[:, 1], p[:, 4] + p[:, 5], p[:, 2] + p[:, 3]], 1)
+    z3 = np.array(["front", "mid", "rear"])[depth.argmax(1)]
+    return z3, z6
+
+
 def score(model: str, intent_probs, xy, table: pd.DataFrame, seed=None,
-          type_probs=None, note: str = "") -> dict:
+          type_probs=None, zone_probs=None, note: str = "") -> dict:
+    """Zones come from zone_probs when given (zone head), otherwise from the predicted point."""
     y = table["target_intent"].to_numpy()
     pred = np.asarray(intent_probs).argmax(1)
-    z3, z6 = zones_from_xy(xy[:, 0], xy[:, 1])
+    z3, z6 = zones_from_probs(zone_probs) if zone_probs is not None else zones_from_xy(xy[:, 0], xy[:, 1])
     dx = (xy[:, 0] - table["target_x"].to_numpy()) * COORD_STD["x"]
     dy = (xy[:, 1] - table["target_y"].to_numpy()) * COORD_STD["y"]
     res = {
@@ -129,6 +142,24 @@ def train_pairs(df: pd.DataFrame) -> pd.DataFrame:
                          "cx": tr["landing_x"].to_numpy() * s, "cy": tr["landing_y"].to_numpy() * s})
 
 
+def fit_markov(df: pd.DataFrame):
+    """P(next intent | previous raw shot) with add-one smoothing, plus mean canonical landing."""
+    pairs = train_pairs(df)
+    trans = np.ones((len(RAW_TYPES) + 1, 3))
+    np.add.at(trans, (pairs["prev_raw"], pairs["intent"]), 1)
+    trans /= trans.sum(1, keepdims=True)
+    mean_xy = pairs.groupby("prev_raw")[["cx", "cy"]].mean()
+    return trans, mean_xy, pairs[["cx", "cy"]].mean().to_numpy()
+
+
+def markov_predict(markov, table: pd.DataFrame):
+    trans, mean_xy, overall = markov
+    s = side_sign([y[-2] for y in table["ctx_y"]])
+    prev = np.array([c[-1] for c in table["ctx_raw"]])
+    xy = np.array([mean_xy.loc[p].to_numpy() if p in mean_xy.index else overall for p in prev]) * s[:, None]
+    return trans[prev], xy
+
+
 def baselines(df: pd.DataFrame) -> None:
     pairs = train_pairs(df)
     test = next_table(df, "test")
@@ -138,14 +169,8 @@ def baselines(df: pd.DataFrame) -> None:
     xy = np.outer(s, pairs[["cx", "cy"]].mean().to_numpy())
     save(score("Most-frequent", np.tile(freq, (len(test), 1)), xy, test))
 
-    trans = np.ones((len(RAW_TYPES) + 1, 3))                       # add-one smoothing
-    np.add.at(trans, (pairs["prev_raw"], pairs["intent"]), 1)
-    trans /= trans.sum(1, keepdims=True)
-    mean_xy = pairs.groupby("prev_raw")[["cx", "cy"]].mean()
-    overall = pairs[["cx", "cy"]].mean().to_numpy()
-    prev = np.array([c[-1] for c in test["ctx_raw"]])
-    xy = np.array([mean_xy.loc[p].to_numpy() if p in mean_xy.index else overall for p in prev]) * s[:, None]
-    save(score("Markov (last raw shot)", trans[prev], xy, test))
+    probs, xy = markov_predict(fit_markov(df), test)
+    save(score("Markov (last raw shot)", probs, xy, test))
     print(f"Train pairs: {len(pairs)}  Test samples: {len(test)}\n")
     print_results()
 
