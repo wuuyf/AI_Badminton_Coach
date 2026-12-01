@@ -18,6 +18,6 @@ changes=$(git status --short)
 [ -z "$changes" ] && echo "  no uncommitted changes" || { echo "  uncommitted changes:"; echo "$changes" | sed 's/^/    /'; }
 echo
 echo "== Code fingerprints (first 12 chars of SHA-256) =="
-for f in src/badminton_coach/*.py scripts/*.sh requirements.txt pyproject.toml; do
+for f in src/badminton_coach/*.py app/*.py scripts/*.sh requirements.txt pyproject.toml; do
   [ -f "$f" ] && printf "  %s  %s\n" "$(shasum -a 256 "$f" | cut -c1-12)" "$f"
 done
