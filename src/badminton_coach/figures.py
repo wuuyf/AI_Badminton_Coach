@@ -40,7 +40,7 @@ def summary(path: Path) -> pd.DataFrame:
 def short(name: str) -> str:
     return (name.replace("Markov (last raw shot)", "Markov")
                 .replace("Gemini (gemini-3.6-flash, zero-shot)", "Gemini\nzero-shot")
-                .replace("Gemini (gemini-3.6-flash, + player stats)", "Gemini\n+ player stats")
+                .replace("Gemini (gemini-3.6-flash, + player stats)", "Gemini\n+ stats")
                 .replace("GRU-MT (+loc+player)", "GRU-MT")
                 .replace("Most-frequent", "Most-\nfrequent"))
 
