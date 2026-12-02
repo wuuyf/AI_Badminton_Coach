@@ -40,6 +40,8 @@ PROMPT = """You are an experienced badminton singles coach. It is the interval l
 Write a short interval report for {you} (playing against {opp}).
 
 Use ONLY the facts below. Do not invent numbers, players' styles or history that are not given.
+The statistics come only from the rallies in this dataset: never call them career statistics.
+"rallies_won_so_far" counts rallies won over all sets played so far; it is NOT the current game score.
 Zones are six-point footwork positions seen by the player who has to return the shot:
 1 front right, 2 front left, 5 mid right, 6 mid left, 3 rear right, 4 rear left.
 
@@ -47,9 +49,7 @@ Facts (JSON):
 {facts}
 
 Write in {language}, in Markdown, at most 200 words, with exactly these sections:
-### Opponent's patterns
-### What the model expects next
-### Game plan for the rest of the match
+{sections}
 Each section: 2-3 bullet points. Quote the supporting number in each bullet (e.g. "45%").
 Be concrete and practical, as a coach talking to a player."""
 
@@ -71,8 +71,9 @@ def match_so_far(df: pd.DataFrame, match_id: int, you: str, opp: str) -> dict:
         return e["raw_type_en"].value_counts().head(3).to_dict()
 
     return {
+        "note": "shot names in this block are the original annotated types (e.g. rush, return net (block))",
         "rallies_played": int(m["rally_id"].nunique()),
-        "points_won": {you: int((last["point_winner"] == you).sum()), opp: int((last["point_winner"] == opp).sum())},
+        "rallies_won_so_far": {you: int((last["point_winner"] == you).sum()), opp: int((last["point_winner"] == opp).sum())},
         "opponent_intent_mix": pct(o["intent"].value_counts(normalize=True).to_dict()),
         "zones_where_opponent_sends_the_shuttle": {ZONE_NAME[int(z)]: f"{v:.0%}" for z, v in
                                    o["land_zone6"].value_counts(normalize=True).items()},
@@ -126,10 +127,11 @@ def model_expectations(df: pd.DataFrame, model, match_id: int, you: str, opp: st
 def build_facts(df, stats, habits, model, match_id, you, opp) -> dict:
     s = stats[opp]
     return {
-        "opponent_overall_all_matches": {
+        "opponent_in_dataset_training_rallies": {
             "training_rallies": s["n_rallies"],
             "intent_mix": pct(habits[opp]["intent_mix"]),
             "reply_after_opponents_intent": {k: pct(v) for k, v in habits[opp]["after_opponent"].items()},
+            "note": "shot names in this block use the 10 merged groups (e.g. push/rush, defensive return)",
             "wins_rallies_most_with": s["winners"],
             "own_errors_most_on": {k: v["n"] for k, v in sorted(s["errors"].items(), key=lambda kv: -kv[1]["n"])[:3]},
             "loses_rallies_most_to": s["conceded"]},
@@ -165,9 +167,11 @@ def main():
 
     a, b = matches.loc[args.match, "winner"], matches.loc[args.match, "loser"]
     language = "English" if args.lang == "en" else "Traditional Chinese (Taiwan), keeping shot names in English"
+    sections = ("### Opponent's patterns\n### What the model expects next\n### Game plan for the rest of the match"
+                if args.lang == "en" else "### 對手的習慣\n### 模型預期的下一拍\n### 接下來的打法")
     for you, opp in [(a, b), (b, a)]:
         facts = build_facts(df, stats, habits, model, args.match, you, opp)
-        prompt = PROMPT.format(you=you, opp=opp, language=language,
+        prompt = PROMPT.format(you=you, opp=opp, language=language, sections=sections,
                                facts=json.dumps(facts, ensure_ascii=False, indent=1))
         if args.dry_run:
             print(prompt, "\n" + "=" * 80)
