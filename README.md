@@ -6,10 +6,6 @@ and turning the predictions into a coach-style interval report.
 > Final project for the Deep Learning course (NYCU, Fall 2026).
 > This is an independent student project and is **not affiliated with** the ShuttleSet / ShuttleNet authors.
 
-> 🚧 **Final touches in progress** (interval reports, slides). The forecasting results below are final.
-
-<!-- TODO: demo GIF of the app -->
-
 ## Overview
 
 Given the first strokes of a rally (shot, contact height, landing point, hitter), the system predicts the next stroke's
@@ -110,6 +106,21 @@ python -m streamlit run app/app.py
 
 Only test rallies are shown, so every prediction is on data the model never trained on.
 
+## Interval report
+
+At the interval late in a match (after the training rallies, before the test rallies shown in the demo),
+Gemini writes a short report for each player. It receives only numbers computed in this repository, from three
+labelled sources, and must name the source of every number it quotes:
+
+| Source | Content |
+| --- | --- |
+| A — dataset | the opponent's habits in all training rallies (several matches) |
+| B — this match | actual counts from the rallies already played |
+| C — model | GRU-MT's predicted reply of the opponent after each kind of shot you play |
+
+Example (Match 1, Kento MOMOTA vs CHOU Tien Chen): [English](results/reports/interval_1_Kento_MOMOTA_en.md) ·
+[中文](results/reports/interval_1_Kento_MOMOTA_zh.md)
+
 ## Setup
 
 ```bash
@@ -154,7 +165,7 @@ bash scripts/train_gru.sh
 python -m badminton_coach.gemini_forecast --model gemini-3.6-flash
 
 # 4. Report, figures, demo
-python -m badminton_coach.interval_report --match 1 [--lang zh]
+python -m badminton_coach.interval_report --match 1 [--lang zh]   # 2 requests (cached)
 python -m badminton_coach.figures
 python -m badminton_coach.demo_candidates --match 1
 ```
@@ -175,6 +186,7 @@ Everything runs on a laptop CPU (tested on a MacBook Air M2): GRU-MT about 1 min
 - Intent labels come from expert rules on the annotations, not from frame-by-frame video review; the rules were checked against the data (see above), not against a second annotator.
 - `hit_height` is undocumented in ShuttleSet; 1 = above and 2 = below net height is inferred from its distribution. Court geometry (net position, ≈ 57.5 units per metre) is also estimated from the data.
 - Small test set (336 rallies from 44 matches); differences of a few points are trends. Gemini was run once per setting.
+- The interval report is written by an LLM: its numbers are checked against the given facts by prompt rules only, and its badminton wording is not always idiomatic.
 
 ## Repository structure
 
