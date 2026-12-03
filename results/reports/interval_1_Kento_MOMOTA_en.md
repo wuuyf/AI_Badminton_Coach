@@ -1,16 +1,16 @@
 # Interval report for Kento MOMOTA vs CHOU Tien Chen
 
 ### Opponent's patterns
-* Chou has increased his attack intent to 52% in this match (up from 39% overall), earning 11 points on smashes.
-* He is heavily targeting your left side, sending 24% of shuttles to rear left and 23% to front left.
-* When you play transition shots, he counter-attacks 58% of the time.
+* He attacks more in this match (Source B: 52%) than in his training rallies in this dataset (Source A: 39%), relying heavily on smashes (Source B: 11 winners; Source A: 75 winners).
+* In this match so far, he targets your left side continuously, sending 24% of shots to your rear left and 23% to your front left (Source B).
+* When you play defensively, he counter-attacks aggressively in this match (Source B: 54%), matching his dataset habit (Source A: 55%).
 
 ### What the model expects next
-* When you attack, expect him to defend 47% of the time, returning mostly to front left (29%) and front right (25%).
-* After your transition shots, he will likely attack 52% of the time, targeting front left (24%) and mid left (18%).
-* After your defence, he is expected to attack 50% of the time toward your front left (21%) and mid left (21%).
+* After your attack, the model expects him to defend 47% of the time, targeting your front left (29%) and front right (25%) (Source C).
+* After your transition, the model predicts he will attack 52% of the time toward your front left (24%) and mid left (18%) (Source C).
+* After your defence, the model projects a 50% attack rate, hitting to your front left (21%) and mid left (21%) (Source C).
 
 ### Game plan for the rest of the match
-* Keep attacking to force his defence (47%) and look to net rush, which has won you 4 points.
-* Cut down on passive transition shots since he attacks 58% of them, and clean up your return net (block) errors (6 errors).
-* Pressure his forecourt to exploit his high error rate on return net (block) shots (8 errors).
+* Stay aggressive to force his defence (Source C: 47%; Source B: 47%) and capitalize on his front-court mistakes (Source B: 8 net errors; Source A: 49 net shot errors).
+* Use smashes and rushes—shots that beat him 46 and 27 times in training rallies (Source A)—to extend your 45-40 lead in points won so far (Source B).
+* Cut down on your unforced errors (Source B: 6 return net errors) and cover your left side closely (Source B: 24% rear left).

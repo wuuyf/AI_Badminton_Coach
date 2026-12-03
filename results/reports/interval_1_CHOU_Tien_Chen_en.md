@@ -1,16 +1,16 @@
 # Interval report for CHOU Tien Chen vs Kento MOMOTA
 
 ### Opponent's patterns
-* Momota is attacking more this match with a 40% attack intent, attacking 51% of the time after your transition shots.
-* He is heavily targeting your right side, sending 23% of shots to front right and 21% to rear right.
-* He has made 6 errors on return net (block) this match and overall loses rallies most to smashes (54).
+* In this match so far (Source B), Momota attacks 40% of the time, sending shots mainly to your front right (23%) and rear right (21%).
+* When you defend, he attacks 49% of the time in this match so far (Source B), which aligns with his 45% attack rate after opponent defence in training rallies (Source A).
+* Opponents beat him with smashes 54 times in his training rallies (Source A), while his top error in this match so far is return net (block) with 6 (Source B).
 
 ### What the model expects next
-* After your attack: Expect 49% defence intent, returning mostly to front right (25%) and rear right (21%).
-* After your transition: Expect 49% attack intent, targeting front left (22%) and front right (22%).
-* After your defence: Expect 42% attack intent, directed toward front right (23%) and rear right (21%).
+* After your attack, the model predicts (Source C) he will defend 49% of the time, targeting your front right (25%) and rear right (21%).
+* After your transition, the model expects (Source C) him to attack 49% of the time toward your front left (22%) and front right (22%).
+* After your defence, the model predicts (Source C) he will attack 42% of the time, focusing on your front right (23%).
 
 ### Game plan for the rest of the match
-* Keep attacking with your smash where you have 11 winning shots, exploiting his overall 54 rally losses to smashes.
-* Eliminate your 8 return net (block) errors and lean right to cover his 23% front-right shot selection.
-* Prepare for immediate defence after playing transition shots, knowing he attacks 51% of them this match.
+* Trailing 40 to 45 in points won so far (Source B), keep attacking with your smash—it is your best weapon with 11 winners so far (Source B).
+* Minimize weak transition shots; he attacks 51% of them in this match so far (Source B) and is predicted to attack 49% of them (Source C).
+* Guard your front right zone, where he sends 23% of shots in this match so far (Source B), and reduce your 8 return net (block) errors (Source B).

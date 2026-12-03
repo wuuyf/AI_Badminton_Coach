@@ -1,16 +1,13 @@
-# Interval report for Kento MOMOTA vs CHOU Tien Chen
+# 局間分析報告：給 桃田賢斗（對手 周天成）
 
-### Opponent's patterns
-* 本場對手 attack 意圖高達 52%，主要靠 smash 拿下 11 分。
-* 他的球路主要送往你的 rear left（24%）與 front left（23%）。
-* 當你打出 transition 時，對手有 58% 會選擇 attack 反擊。
+### 對手的習慣
+* 【本場】周天成球路集中在左後場（24%）與左前場（23%），攻擊意圖占 52%（【訓練資料（多場比賽）】為 39%）。
+* 【本場】你已拿下 45 分（對手 40 分）；但當你出過渡球時，【本場】對手發動攻擊高達 58%（【訓練資料（多場比賽）】為 36%）。
 
-### What the model expects next
-* 當你發動 attack 時，預測他 47% 會 defence，球路有 29% 去 front left、25% 去 front right。
-* 當你打 transition 時，預測他 52% 會 attack，球路有 24% 去 front left、18% 去 mid left。
-* 當你 defence 時，預測他 50% 會繼續 attack，球路各有 21% 到 front left 與 mid left。
+### 模型預期的下一拍
+* 【模型預測】在你攻擊後，對手有 47% 機率防守，回球最常送到左前場（29%）與右前場（25%）。
+* 【模型預測】在你過渡後，對手有 52% 機率會發動攻擊，落點主要在左前場（24%）與左中場（18%）。
 
-### Game plan for the rest of the match
-* 目前以 45 比 40 領先，抓緊他 return net (block) 已有 8 次失誤，多用得分率高的 rush（已得 4 分）。
-* 減少自己 return net (block) 的 6 次失誤，並做好防守擋住對手的 smash（已得 11 分）。
-* 主動施壓，對手在生涯數據中最常輸給對手的 smash（46 次）與 push/rush（27 次）。
+### 接下來的打法
+* 主動發動攻擊！【模型預測】顯示你攻擊後對手防守多回前場，抓準前場球路，發揮【本場】已拿 4 次得分的撲球。
+* 減少被動過渡！【本場】你過渡時對手攻擊達 58%，且【本場】你有 6 次擋小球失誤；持續抓推施壓，逼出【本場】對手的擋小球失誤（8次）。
